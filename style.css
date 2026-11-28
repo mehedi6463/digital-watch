@@ -1,0 +1,155 @@
+Read 
+Completed with input: {
+  "path": "D:\\JS-Project\\digital-watch\\index.html"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\JS-Project\\digital-watch\\style.css"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\JS-Project\\digital-watch\\script.js"
+}
+
+I can’t edit the workspace in this read-only mode, but you can replace the contents of `index.html` and `style.css` with the following. The display is static—HTML and CSS alone can’t update the time.
+
+**index.html**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Watch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="watch">
+    <section class="brand" aria-label="02 Digital Watch">
+      <div class="brand-number">02</div>
+      <div class="brand-name">Digital<br>Watch</div>
+    </section>
+
+    <section class="clock" aria-label="Time and date">
+      <div class="time">
+        <span class="time-box hours">11</span>
+        <span class="time-box minutes">12</span>
+        <span class="time-box seconds">20</span>
+      </div>
+      <div class="details">
+        <span>Monday</span>
+        <span>5/3/2021</span>
+        <span>PM</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+```
+
+**style.css**
+```css
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: #292c38;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.watch {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  width: min(100% - 32px, 880px);
+  padding: 28px 16px;
+}
+
+
+.brand-name {
+  margin-top: 6px;
+  color: #c6e65c;
+  font-size: clamp(42px, 8vw, 94px);
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.time {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.time-box {
+  display: grid;
+  aspect-ratio: 1 / 1;
+  place-items: center;
+  border-radius: 20px;
+  color: white;
+  font-size: clamp(42px, 8vw, 80px);
+  font-weight: 400;
+  box-shadow: 0 5px 8px rgb(0 0 0 / 22%);
+}
+
+.hours {
+  background: #ff6258;
+}
+
+.minutes {
+  background: #20b67b;
+}
+
+.seconds {
+  background: #ffbd4f;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 38px 4px 0;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: #3a3e4c;
+  color: #777d8a;
+  font-size: clamp(14px, 2.5vw, 23px);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .watch {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .brand-name {
+    font-size: clamp(48px, 15vw, 76px);
+  }
+
+  .time {
+    gap: 12px;
+  }
+
+  .time-box {
+    border-radius: 14px;
+  }
+
+  .details {
+    margin-top: 24px;
+  }
+}
+```
+
+The existing page loads `script.js`; this version omits it to keep the page HTML/CSS-only.
